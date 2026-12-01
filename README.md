@@ -47,7 +47,7 @@ Event and place information in AlUla is scattered across several websites, socia
 
 ```bash
 # Clone the repository
-git clone https://github.com/your-username/alula-live-map.git
+git clone https://github.com/AlwaleedAlrefaei/alula-live-map.git
 
 # Navigate to project directory
 cd alula-live-map

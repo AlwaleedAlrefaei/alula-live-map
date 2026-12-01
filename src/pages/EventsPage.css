@@ -1,0 +1,19 @@
+/* EventsPage.css — Events page: search box, sort dropdown, cards grid. Also used by PlacesPage.
+   Note: in Create React App all CSS is global, so these class names apply everywhere. */
+
+.feed-header { max-width: 1200px; margin: 0 auto; padding: 48px 24px 24px; }
+.page-title { font-family: "Playfair Display", serif; font-size: 36px; font-weight: 700; color: #d4a574; margin: 0; }
+.page-subtitle { font-size: 16px; color: #b8a08a; font-family: "DM Sans", sans-serif; margin-top: 8px; }
+.feed-controls { max-width: 1200px; margin: 0 auto; padding: 0 24px 16px; display: flex; gap: 12px; flex-wrap: wrap; }
+.search-input {
+  flex: 1; min-width: 200px; padding: 10px 16px; border-radius: 8px;
+  border: 1px solid rgba(212,165,116,0.2); background: rgba(245,240,232,0.05);
+  color: #f5f0e8; font-size: 14px; font-family: "DM Sans", sans-serif; outline: none; transition: border-color 0.2s;
+}
+.search-input:focus { border-color: #d4a574; }
+.sort-select {
+  padding: 10px 16px; border-radius: 8px; border: 1px solid rgba(212,165,116,0.2);
+  background: rgba(245,240,232,0.08); color: #f5f0e8; font-size: 14px;
+  font-family: "DM Sans", sans-serif; cursor: pointer;
+}
+.empty-msg { text-align: center; color: #888; font-size: 16px; font-family: "DM Sans", sans-serif; padding: 48px; }

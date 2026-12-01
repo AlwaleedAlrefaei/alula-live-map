@@ -1,0 +1,7 @@
+/* SavedPage.css — Saved page and the "Sign In Required" message.
+   Note: in Create React App all CSS is global, so these class names apply everywhere. */
+
+.protected-msg { text-align: center; padding: 80px 24px; max-width: 400px; margin: 0 auto; }
+.lock-icon { font-size: 48px; }
+.protected-title { font-family: "Playfair Display", serif; font-size: 24px; color: #f5f0e8; margin-top: 16px; }
+.protected-subtitle { font-size: 15px; color: #888; font-family: "DM Sans", sans-serif; line-height: 1.6; }

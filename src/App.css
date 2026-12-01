@@ -1,0 +1,21 @@
+/* App.css — Global app styles: page layout, loading screen, shared classes (page titles, buttons, grids).
+   Note: in Create React App all CSS is global, so these class names apply everywhere. */
+
+.app {
+  font-family: "Playfair Display", "Georgia", serif;
+  background: #0d0d0d;
+  color: #f5f0e8;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+.main-content { flex: 1; }
+
+/* Loading screen */
+.loading-screen {
+  display: flex; flex-direction: column; align-items: center;
+  justify-content: center; min-height: 100vh;
+}
+.loading-logo { font-size: 48px; color: #d4a574; animation: pulse 1.5s ease-in-out infinite; }
+.loading-text { font-size: 16px; color: #b8a08a; margin-top: 16px; font-family: "DM Sans", sans-serif; }
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }

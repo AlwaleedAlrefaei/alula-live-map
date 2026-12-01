@@ -1,0 +1,89 @@
+/* HomePage.css — Home page: hero banner, map + pins, event popup (modal).
+   Note: in Create React App all CSS is global, so these class names apply everywhere. */
+
+.hero {
+  position: relative; height: 420px; overflow: hidden;
+  background: linear-gradient(135deg, #1a0f08 0%, #2d1810 40%, #0d0d0d 100%);
+  display: flex; align-items: center; justify-content: center;
+}
+.hero-overlay {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 30% 50%, rgba(212, 165, 116, 0.12) 0%, transparent 60%);
+}
+.hero-content { position: relative; text-align: center; padding: 0 24px; }
+.hero-title {
+  font-family: "Playfair Display", serif; font-size: clamp(36px, 6vw, 64px);
+  font-weight: 700; letter-spacing: 2px; color: #f5f0e8; margin: 0; line-height: 1.1;
+}
+.hero-subtitle {
+  font-size: clamp(14px, 2vw, 18px); color: #b8a08a; margin-top: 16px;
+  font-family: "DM Sans", sans-serif; max-width: 600px; margin-left: auto; margin-right: auto;
+}
+.page { min-height: 60vh; }
+.section { max-width: 1200px; margin: 0 auto; padding: 48px 24px; }
+.section-title {
+  font-family: "Playfair Display", serif; font-size: 28px; font-weight: 700;
+  color: #d4a574; margin-bottom: 24px; letter-spacing: 1px;
+}
+.map-container {
+  position: relative; border-radius: 12px; overflow: hidden;
+  border: 1px solid rgba(212, 165, 116, 0.2); height: 450px;
+}
+.map-iframe { width: 100%; height: 100%; border: none; }
+.map-pins { position: absolute; bottom: 16px; left: 16px; right: 16px; display: flex; flex-wrap: wrap; gap: 8px; }
+.map-pin {
+  width: 36px; height: 36px; border-radius: 50%; border: 2px solid rgba(0,0,0,0.3);
+  display: flex; align-items: center; justify-content: center; cursor: pointer;
+  font-size: 14px; color: #fff; box-shadow: 0 2px 8px rgba(0,0,0,0.4); transition: transform 0.2s;
+}
+.map-pin:hover { transform: scale(1.2); }
+.modal-overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.8); z-index: 200;
+  display: flex; align-items: center; justify-content: center; padding: 24px;
+}
+.modal-card {
+  background: #1a1a1a; border-radius: 16px; overflow: hidden; max-width: 560px;
+  width: 100%; max-height: 90vh; overflow-y: auto; border: 1px solid rgba(212,165,116,0.2); position: relative;
+}
+.modal-close {
+  position: absolute; top: 12px; right: 12px; width: 36px; height: 36px;
+  border-radius: 50%; background: rgba(0,0,0,0.6); border: none; color: #fff;
+  font-size: 18px; cursor: pointer; z-index: 1;
+}
+.modal-img { width: 100%; height: 260px; object-fit: cover; }
+.modal-img-placeholder {
+  width: 100%; height: 260px; display: flex; align-items: center; justify-content: center;
+  background: rgba(212,165,116,0.08); font-size: 48px;
+}
+.modal-body { padding: 24px; }
+.cat-tag {
+  display: inline-block; padding: 4px 12px; border-radius: 16px; color: #fff;
+  font-size: 11px; font-family: "DM Sans", sans-serif; text-transform: uppercase; letter-spacing: 1px;
+}
+.modal-title { font-family: "Playfair Display", serif; font-size: 24px; font-weight: 700; margin: 8px 0; color: #f5f0e8; }
+.modal-meta { font-size: 14px; color: #b8a08a; font-family: "DM Sans", sans-serif; margin: 8px 0 16px; }
+.modal-desc { font-size: 15px; color: #ccc; line-height: 1.6; font-family: "DM Sans", sans-serif; }
+.modal-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 20px; flex-wrap: wrap; gap: 12px; }
+.modal-price { font-family: "Playfair Display", serif; font-size: 22px; font-weight: 700; color: #d4a574; }
+.modal-actions { display: flex; gap: 8px; }
+.save-btn {
+  padding: 8px 18px; border-radius: 8px; background: rgba(245,240,232,0.08);
+  border: 1px solid rgba(212,165,116,0.3); color: #d4a574; font-size: 14px;
+  cursor: pointer; font-family: "DM Sans", sans-serif; transition: all 0.2s;
+}
+.save-btn-active { background: rgba(212,165,116,0.2); border-color: #d4a574; }
+.detail-btn {
+  padding: 8px 18px; border-radius: 8px; background: #d4a574; color: #0d0d0d;
+  border: none; font-size: 14px; cursor: pointer; font-family: "DM Sans", sans-serif; font-weight: 600;
+}
+.events-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 24px; max-width: 1200px; margin: 0 auto; padding: 0 24px;
+}
+.center-wrap { text-align: center; padding: 32px 0; }
+.view-all-btn {
+  padding: 12px 28px; border-radius: 8px; background: transparent;
+  border: 1px solid #d4a574; color: #d4a574; font-size: 14px;
+  cursor: pointer; font-family: "DM Sans", sans-serif; letter-spacing: 1px; transition: all 0.2s;
+}
+.view-all-btn:hover { background: rgba(212,165,116,0.1); }

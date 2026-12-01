@@ -1,0 +1,104 @@
+/* Navbar.css — Top navigation bar. The @media rule at the bottom turns the links into a hamburger menu under 768px.
+   Note: in Create React App all CSS is global, so these class names apply everywhere. */
+
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(13, 13, 13, 0.92);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(212, 165, 116, 0.15);
+}
+.navbar-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+}
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+.navbar-logo { font-size: 22px; color: #d4a574; }
+.navbar-title {
+  font-family: "Playfair Display", serif;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: #d4a574;
+}
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+}
+.hamburger-line {
+  width: 22px;
+  height: 2px;
+  background: #d4a574;
+  transition: all 0.3s;
+  display: block;
+}
+.hamburger.open .hamburger-line:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+.hamburger.open .hamburger-line:nth-child(2) { opacity: 0; }
+.hamburger.open .hamburger-line:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+.navbar-links {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+.nav-link {
+  font-size: 14px;
+  font-family: "DM Sans", sans-serif;
+  color: #999;
+  cursor: pointer;
+  transition: color 0.2s;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.nav-link:hover, .nav-link.active { color: #d4a574; }
+.nav-user {
+  font-size: 13px;
+  color: #d4a574;
+  font-family: "DM Sans", sans-serif;
+}
+.nav-btn {
+  background: transparent;
+  border: 1px solid #d4a574;
+  color: #d4a574;
+  padding: 7px 18px;
+  border-radius: 4px;
+  font-size: 13px;
+  cursor: pointer;
+  font-family: "DM Sans", sans-serif;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: all 0.2s;
+}
+.nav-btn:hover { background: rgba(212, 165, 116, 0.1); }
+
+@media (max-width: 768px) {
+  .hamburger { display: flex; }
+  .navbar-links {
+    display: none;
+    position: absolute;
+    top: 64px;
+    left: 0;
+    right: 0;
+    background: rgba(13, 13, 13, 0.98);
+    flex-direction: column;
+    padding: 24px;
+    gap: 16px;
+    border-bottom: 1px solid rgba(212, 165, 116, 0.15);
+  }
+  .navbar-links-open { display: flex; }
+}

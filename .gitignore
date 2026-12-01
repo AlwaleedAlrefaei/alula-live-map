@@ -1,0 +1,19 @@
+# Dependencies (reinstalled with npm install)
+/node_modules
+
+# Production build (recreated with npm run build)
+/build
+
+# API keys and secrets: never commit. Share .env.example instead.
+.env
+.env.local
+.env.*.local
+
+# Logs and OS/editor files
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

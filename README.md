@@ -18,7 +18,9 @@ Event and place information in AlUla is scattered across several websites, socia
 - **Places Browser** — Explore heritage sites, nature spots, restaurants, and shopping areas
 - **Event Details** — Full event pages with venue info, pricing, live weather data, and Google Maps directions
 - **User Authentication** — Firebase Email/Password authentication (sign in & register with form validation)
-- **Protected Routes** — Saved events page is accessible only to authenticated users
+- **Routing** — React Router (`HashRouter`) gives every page its own URL (e.g. `#/events/3`), so Back/Forward and refresh work
+- **Protected Routes** — Saved and Profile pages are accessible only to authenticated users; others are redirected to Sign In
+- **User Profile** — Signed-in users can see their account email and change their display name
 - **Save & Plan** — Authenticated users can save/unsave events with a heart button
 - **Weather API Integration** — Live weather data fetched from Open-Meteo API for each venue
 - **Responsive Design** — Works on desktop, tablet, and mobile screens
@@ -29,6 +31,7 @@ Event and place information in AlUla is scattered across several websites, socia
 | Layer | Technology | Purpose |
 |-------|-----------|---------|
 | Frontend | React 18 (Create React App 5) | Component-based UI |
+| Routing | React Router 6 (`HashRouter`) | Page URLs and protected routes |
 | Styling | CSS (custom) | Responsive design with dark theme |
 | Authentication | Firebase Auth (v11) | Email/Password sign in & registration |
 | Maps | Google Maps Embed API | Interactive AlUla map |
@@ -109,13 +112,14 @@ alula-live-map/
 │   │   ├── PlacesPage.js
 │   │   ├── DetailPage.js / DetailPage.css
 │   │   ├── LoginPage.js / LoginPage.css
-│   │   └── SavedPage.js / SavedPage.css
+│   │   ├── SavedPage.js / SavedPage.css
+│   │   └── ProfilePage.js       ← uses LoginPage.css
 │   ├── firebase.js          ← Firebase configuration (values from .env)
 │   ├── AuthContext.js        ← Authentication context provider
 │   ├── data.js               ← Events and places dataset
 │   ├── usePlacePhotos.js     ← Google Places photo loader hook
 │   ├── googleMapsConfig.js   ← Reads the Google Maps key from .env (+ map settings)
-│   ├── App.js / App.css
+│   ├── App.js / App.css       ← Routes, ProtectedRoute and saved-events state
 │   └── index.js
 ├── .env.example              ← Template for API keys
 ├── package.json

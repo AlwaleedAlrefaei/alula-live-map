@@ -53,6 +53,7 @@ function Navbar({ navigate, currentPage }) {
           {user ? (
             <>
               <span className={`nav-link ${currentPage === "saved" ? "active" : ""}`} onClick={() => navTo("saved")}>Saved</span>
+              <span className={`nav-link ${currentPage === "profile" ? "active" : ""}`} onClick={() => navTo("profile")}>Profile</span>
               <span className="nav-user">Hi, {user.name}</span>
               <button className="nav-btn" onClick={handleLogout}>Logout</button>
             </>

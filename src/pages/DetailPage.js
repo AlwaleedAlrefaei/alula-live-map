@@ -27,9 +27,17 @@ function DetailPage({ navigate, params, savedIds, toggleSave }) {
     if (!event) return;
     setWeatherLoading(true);
     fetch(`https://api.open-meteo.com/v1/forecast?latitude=${event.lat}&longitude=${event.lng}&current_weather=true`)
-      .then((r) => r.json())
+      .then((r) => {
+        // fetch() only rejects on network errors, so a 4xx/5xx must be turned into an error here
+        if (!r.ok) throw new Error(`Weather request failed with status ${r.status}`);
+        return r.json();
+      })
       .then((data) => { setWeather(data.current_weather); setWeatherLoading(false); })
-      .catch(() => setWeatherLoading(false));
+      .catch((error) => {
+        // The page shows "Weather data unavailable"; the console keeps the real reason for debugging
+        console.error("Weather API error:", error);
+        setWeatherLoading(false);
+      });
   }, [event]);
 
   // Wrong or missing id → show a message instead of crashing

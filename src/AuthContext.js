@@ -1,7 +1,7 @@
 // ═══════════════════════════════════════════════════════════════
 // AuthContext.js — LOGIN STATE SHARED WITH THE WHOLE APP
 // Uses React Context so any component can call useAuth() to get:
-//   user, loading, login(), register(), logout()
+//   user, loading, login(), register(), logout(), updateName()
 // without passing them down as props through every level.
 // ═══════════════════════════════════════════════════════════════
 import { createContext, useContext, useState, useEffect } from "react";
@@ -108,9 +108,23 @@ export function AuthProvider({ children }) {
     }
   };
 
+  // ─── UPDATE DISPLAY NAME (Profile page) ───
+  // Saves the new name in Firebase, then updates our local user so the
+  // Navbar greeting changes right away. Same { success, error } shape as login().
+  const updateName = async (name) => {
+    try {
+      await updateProfile(auth.currentUser, { displayName: name });
+      setUser((prev) => ({ ...prev, name }));
+      return { success: true };
+    } catch (error) {
+      console.error("Update name error:", error);
+      return { success: false, error: "Could not update your name. Please try again." };
+    }
+  };
+
   // Make these values available to every component inside <AuthProvider>
   return (
-    <AuthContext.Provider value={{ user, loading, login, register, logout }}>
+    <AuthContext.Provider value={{ user, loading, login, register, logout, updateName }}>
       {children}
     </AuthContext.Provider>
   );

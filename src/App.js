@@ -1,10 +1,11 @@
 // ═══════════════════════════════════════════════════════════════
 // App.js — THE APP SHELL ("the brain")
 // - Wraps everything in AuthProvider so every component knows who is logged in.
-// - Keeps track of which page is showing (route) and which events are saved.
+// - Maps each URL to a page with React Router, and keeps which events are saved.
 // - Always renders: Navbar  →  the current page  →  Footer.
 // ═══════════════════════════════════════════════════════════════
 import React, { useState, useCallback } from "react";
+import { Routes, Route, Navigate, useNavigate, useLocation, useParams } from "react-router-dom";
 import { AuthProvider, useAuth } from "./AuthContext";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
@@ -14,14 +15,37 @@ import PlacesPage from "./pages/PlacesPage";
 import DetailPage from "./pages/DetailPage";
 import LoginPage from "./pages/LoginPage";
 import SavedPage from "./pages/SavedPage";
+import ProfilePage from "./pages/ProfilePage";
 import "./App.css";
+
+// Page name → URL. Pages call navigate("detail", { id: 3 }) with a page name,
+// so they don't need to know the URLs; only this table does.
+const PAGE_PATHS = {
+  home: "/",
+  events: "/events",
+  places: "/places",
+  login: "/login",
+  saved: "/saved",
+  profile: "/profile",
+};
+
+// ─── PROTECTED ROUTE ───
+// Shows the page only when someone is logged in; otherwise sends them to /login.
+// "replace" swaps the history entry, so the Back button doesn't loop back here.
+function ProtectedRoute({ children }) {
+  const { user } = useAuth();
+  if (!user) return <Navigate to="/login" replace />;
+  return children;
+}
+
+// DetailPage expects params.id as a number; the URL gives it as text ("3").
+function DetailRoute(props) {
+  const { id } = useParams();
+  return <DetailPage {...props} params={{ id: Number(id) }} />;
+}
 
 function AppContent() {
   // ─── STATE ───
-  // route: which page is on screen + extra info for it (e.g. { id: 3 } for DetailPage).
-  // We don't use React Router: changing this state is how we "change pages".
-  const [route, setRoute] = useState({ page: "home", params: {} });
-
   // savedIds: a Set of event ids the user has saved (hearted).
   // Stored in memory only, so it resets when the page is refreshed.
   const [savedIds, setSavedIds] = useState(new Set());
@@ -33,10 +57,15 @@ function AppContent() {
   // Passed down to every page/component so they can switch pages,
   // e.g. navigate("detail", { id: 3 }). Also scrolls back to the top.
   // useCallback keeps the same function between renders.
+  const goTo = useNavigate();
   const navigate = useCallback((page, params = {}) => {
-    setRoute({ page, params });
+    goTo(page === "detail" ? `/events/${params.id}` : PAGE_PATHS[page] || "/");
     window.scrollTo(0, 0);
-  }, []);
+  }, [goTo]);
+
+  // The Navbar highlights the link whose URL matches the current one
+  const { pathname } = useLocation();
+  const currentPage = Object.keys(PAGE_PATHS).find((page) => PAGE_PATHS[page] === pathname);
 
   // ─── SAVE / UNSAVE AN EVENT ───
   // We copy the Set (new Set(prev)) instead of changing it directly,
@@ -64,34 +93,27 @@ function AppContent() {
   }
 
   // ─── PICK THE PAGE TO SHOW ───
-  // Each page receives the functions/data it needs as props.
-  // Any unknown page name falls back to the HomePage (default).
-  let content;
-  switch (route.page) {
-    case "login":
-      content = <LoginPage navigate={navigate} />;
-      break;
-    case "events":
-      content = <EventsPage navigate={navigate} savedIds={savedIds} toggleSave={toggleSave} />;
-      break;
-    case "places":
-      content = <PlacesPage navigate={navigate} savedIds={savedIds} toggleSave={toggleSave} />;
-      break;
-    case "detail":
-      content = <DetailPage navigate={navigate} params={route.params} savedIds={savedIds} toggleSave={toggleSave} />;
-      break;
-    case "saved":
-      content = <SavedPage navigate={navigate} savedIds={savedIds} toggleSave={toggleSave} />;
-      break;
-    default:
-      content = <HomePage navigate={navigate} savedIds={savedIds} toggleSave={toggleSave} />;
-  }
+  // Each URL shows one page; each page receives the functions/data it needs as props.
+  // Any unknown URL falls back to the HomePage.
+  const pageProps = { navigate, savedIds, toggleSave };
+  const content = (
+    <Routes>
+      <Route path="/" element={<HomePage {...pageProps} />} />
+      <Route path="/events" element={<EventsPage {...pageProps} />} />
+      <Route path="/events/:id" element={<DetailRoute {...pageProps} />} />
+      <Route path="/places" element={<PlacesPage {...pageProps} />} />
+      <Route path="/login" element={<LoginPage navigate={navigate} />} />
+      <Route path="/saved" element={<ProtectedRoute><SavedPage {...pageProps} /></ProtectedRoute>} />
+      <Route path="/profile" element={<ProtectedRoute><ProfilePage /></ProtectedRoute>} />
+      <Route path="*" element={<Navigate to="/" replace />} />
+    </Routes>
+  );
 
   // ─── LAYOUT ───
   // Same layout on every page: navbar on top, page in the middle, footer at the bottom.
   return (
     <div className="app">
-      <Navbar navigate={navigate} currentPage={route.page} />
+      <Navbar navigate={navigate} currentPage={currentPage} />
       <main className="main-content">{content}</main>
       <Footer />
     </div>

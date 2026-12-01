@@ -1,31 +1,14 @@
 // ═══════════════════════════════════════════════════════════════
 // SavedPage.js — THE USER'S SAVED EVENTS (protected page)
-// Logged out → "Sign In Required" message.
-// Logged in → the events whose ids are in savedIds (from App.js).
+// Only reachable when logged in: App.js wraps it in <ProtectedRoute>.
+// Shows the events whose ids are in savedIds (from App.js).
 // ═══════════════════════════════════════════════════════════════
 import React from "react";
-import { useAuth } from "../AuthContext";
 import { EVENTS_DATA } from "../data";
 import EventCard from "../components/EventCard";
 import "./SavedPage.css";
 
 function SavedPage({ navigate, savedIds, toggleSave }) {
-  const { user } = useAuth();
-
-  // ─── PROTECTION: block users who are not logged in ───
-  if (!user) {
-    return (
-      <div className="page">
-        <div className="protected-msg">
-          <span className="lock-icon" role="img" aria-label="locked">🔒</span>
-          <h2 className="protected-title">Sign In Required</h2>
-          <p className="protected-subtitle">You need to be signed in to view your saved events and create plans.</p>
-          <button className="auth-submit" onClick={() => navigate("login")}>Sign In</button>
-        </div>
-      </div>
-    );
-  }
-
   // Keep only the events the user has hearted
   const savedEvents = EVENTS_DATA.filter((e) => savedIds.has(e.id));
 

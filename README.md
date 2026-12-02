@@ -13,7 +13,6 @@ Event and place information in AlUla is scattered across several websites, socia
 ## ✨ Features
 
 - **Interactive Map** — Google Maps embed showing AlUla with color-coded category pins
-- **Real Venue Photos** — Event cards pull live photos of each venue from the Google Places API
 - **Events Feed** — Browse all upcoming events with search, sort (date/price/name), and category filters
 - **Places Browser** — Explore heritage sites, nature spots, restaurants, and shopping areas
 - **Event Details** — Full event pages with venue info, pricing, live weather data, and Google Maps directions

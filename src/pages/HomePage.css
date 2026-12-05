@@ -87,3 +87,14 @@
   cursor: pointer; font-family: "DM Sans", sans-serif; letter-spacing: 1px; transition: all 0.2s;
 }
 .view-all-btn:hover { background: rgba(212,165,116,0.1); }
+
+/* ─── BOOKING STATES on the map pins and popup ─── */
+.map-pin-conflict { filter: grayscale(1); opacity: 0.45; }
+.map-pin-past { opacity: 0.35; }
+.map-pin-booked { box-shadow: 0 0 0 3px #27ae60, 0 2px 8px rgba(0,0,0,0.4); }
+.modal-conflict, .modal-booked {
+  font-size: 13px; font-family: "DM Sans", sans-serif; padding: 8px 12px; border-radius: 8px; margin: 0 0 12px;
+}
+.modal-conflict { background: rgba(255,255,255,0.06); color: #ccc; border-left: 3px solid #888; }
+.modal-booked { background: rgba(39,174,96,0.12); color: #5fd38d; border-left: 3px solid #27ae60; }
+.modal-actions { flex-wrap: wrap; }

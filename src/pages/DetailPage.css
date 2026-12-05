@@ -39,17 +39,30 @@
 .weather-temp { font-family: "Playfair Display", serif; font-size: 36px; font-weight: 700; color: #f5f0e8; }
 .weather-wind { font-size: 14px; color: #b8a08a; font-family: "DM Sans", sans-serif; }
 .detail-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+/* Directions is the secondary (outline) button; the Book button (BookButton.css) is the main one */
 .directions-btn {
-  padding: 14px 28px; border-radius: 8px; background: #d4a574; color: #0d0d0d;
-  font-size: 15px; font-weight: 600; text-decoration: none; font-family: "DM Sans", sans-serif; transition: background 0.2s;
-}
-.directions-btn:hover { background: #c4955a; }
-.ticket-btn {
   padding: 14px 28px; border-radius: 8px; background: transparent;
   border: 1px solid #d4a574; color: #d4a574; font-size: 15px; font-weight: 600;
   text-decoration: none; font-family: "DM Sans", sans-serif; transition: all 0.2s;
 }
-.ticket-btn:hover { background: rgba(212,165,116,0.1); }
+.directions-btn:hover { background: rgba(212,165,116,0.1); }
+
+/* Booking banner under the title */
+.detail-banner {
+  margin: 0 0 20px; padding: 12px 16px; border-radius: 8px; font-size: 14px;
+  line-height: 1.5; font-family: "DM Sans", sans-serif;
+}
+.detail-banner-booked { background: rgba(39,174,96,0.12); color: #5fd38d; border-left: 3px solid #27ae60; }
+.detail-banner-conflict { background: rgba(255,255,255,0.06); color: #ccc; border-left: 3px solid #888; }
+.detail-banner-link { color: #f5f0e8; text-decoration: underline; cursor: pointer; }
+
+/* Admin tools row */
+.detail-admin {
+  margin-top: 28px; padding-top: 20px; border-top: 1px dashed rgba(240,179,90,0.35);
+  display: flex; justify-content: space-between; align-items: center;
+  font-family: "DM Sans", sans-serif; font-size: 12px; color: #f0b35a;
+  text-transform: uppercase; letter-spacing: 1.5px;
+}
 @media (max-width: 600px) {
   .detail-img { height: 250px; }
   .detail-img-placeholder { height: 250px; }

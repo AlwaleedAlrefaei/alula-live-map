@@ -1,0 +1,53 @@
+/* BookingsPage.css — My Bookings: summary tiles, day-by-day timeline.
+   Note: in Create React App all CSS is global, so these class names apply everywhere. */
+
+.bk-summary {
+  max-width: 1152px; margin: 0 auto 24px; padding: 0 24px;
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
+}
+.bk-tile {
+  background: rgba(245, 240, 232, 0.04); border: 1px solid rgba(212, 165, 116, 0.15);
+  border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; gap: 4px;
+}
+.bk-tile-value { font-family: "Playfair Display", serif; font-size: 26px; font-weight: 700; color: #d4a574; }
+.bk-tile-label { font-family: "DM Sans", sans-serif; font-size: 12px; color: #888; text-transform: uppercase; letter-spacing: 1px; }
+
+.bk-toolbar { max-width: 1152px; margin: 0 auto 32px; padding: 0 24px; display: flex; gap: 12px; flex-wrap: wrap; }
+
+.bk-timeline { max-width: 1152px; margin: 0 auto; padding: 0 24px 24px; }
+.bk-day { margin-bottom: 32px; }
+.bk-day-title {
+  font-family: "Playfair Display", serif; font-size: 20px; color: #f5f0e8;
+  margin: 0 0 12px; padding-bottom: 8px; border-bottom: 1px solid rgba(212, 165, 116, 0.15);
+}
+.bk-day-past { opacity: 0.5; }
+
+.bk-row {
+  display: grid; grid-template-columns: 120px 1fr auto; align-items: center; gap: 16px;
+  padding: 14px 16px; border-radius: 10px; background: rgba(245, 240, 232, 0.04);
+  border-left: 4px solid #d4a574; font-family: "DM Sans", sans-serif;
+}
+.bk-time { font-size: 15px; font-weight: 700; color: #f5f0e8; font-variant-numeric: tabular-nums; }
+.bk-info { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.bk-title { font-family: "Playfair Display", serif; font-size: 17px; color: #f5f0e8; cursor: pointer; }
+.bk-title:hover { color: #d4a574; text-decoration: underline; }
+.bk-venue { font-size: 13px; color: #b8a08a; }
+.bk-actions { display: flex; gap: 14px; align-items: center; }
+.bk-link { color: #d4a574; font-size: 13px; text-decoration: none; }
+.bk-link:hover { text-decoration: underline; }
+.bk-cancel {
+  background: none; border: 1px solid rgba(231, 76, 60, 0.4); color: #ff8a7a; border-radius: 6px;
+  padding: 6px 12px; font-size: 13px; cursor: pointer; font-family: inherit;
+}
+.bk-cancel:hover { background: rgba(231, 76, 60, 0.12); }
+
+/* "1h 30m free" between two bookings on the same day */
+.bk-gap {
+  margin: 4px 0 4px 56px; padding: 6px 0 6px 16px; border-left: 2px dashed rgba(212, 165, 116, 0.3);
+  font-family: "DM Sans", sans-serif; font-size: 12px; color: #888;
+}
+
+@media (max-width: 700px) {
+  .bk-summary { grid-template-columns: repeat(2, 1fr); }
+  .bk-row { grid-template-columns: 1fr; gap: 8px; }
+}

@@ -1,18 +1,28 @@
 // ═══════════════════════════════════════════════════════════════
 // DetailPage.js — ONE EVENT IN FULL
 // Shows photo, info, a zoomed map, live weather (Open-Meteo API),
-// a Google Maps directions link and a tickets link.
+// a Google Maps directions link and the Book button.
+// If the event clashes with a booking, a banner explains why and offers a swap.
+// Admins also get a Delete button.
 // ═══════════════════════════════════════════════════════════════
 import React, { useState, useEffect } from "react";
 import { useAuth } from "../AuthContext";
-import { EVENTS_DATA, CATEGORY_COLORS, GOOGLE_MAPS_API_KEY } from "../data";
+import { useEvents } from "../EventsContext";
+import { useBookings } from "../BookingsContext";
+import { CATEGORY_COLORS, GOOGLE_MAPS_API_KEY } from "../data";
+import { describeConflict, formatDate, formatMinutes, formatTimeRange } from "../bookingRules";
+import BookButton from "../components/BookButton";
+import { useToast } from "../components/Toast";
 import { usePlacePhoto } from "../usePlacePhotos";
 import "./DetailPage.css";
 
 function DetailPage({ navigate, params, savedIds, toggleSave }) {
   const { user } = useAuth();
+  const { events, deleteEvent } = useEvents();
+  const { getStatus } = useBookings();
+  const showToast = useToast();
   // Find the event whose id was passed in navigate("detail", { id })
-  const event = EVENTS_DATA.find((e) => e.id === params.id);
+  const event = events.find((e) => e.id === params.id);
   const { photoUrl, loading: photoLoading } = usePlacePhoto(event);
   const [imgError, setImgError] = useState(false);
   // Weather data from the API, and whether it is still loading
@@ -43,6 +53,16 @@ function DetailPage({ navigate, params, savedIds, toggleSave }) {
   // Wrong or missing id → show a message instead of crashing
   if (!event) return <div className="page"><p className="empty-msg">Event not found.</p></div>;
 
+  const { status, conflict } = getStatus(event);
+
+  // ─── ADMIN: delete this event ───
+  const handleDelete = () => {
+    if (!window.confirm(`Delete "${event.title}"? This cannot be undone.`)) return;
+    deleteEvent(event.id);
+    showToast(`Deleted "${event.title}"`);
+    navigate("events");
+  };
+
   // Map iframe zoomed in on the venue's coordinates
   const mapEmbedUrl = `https://www.google.com/maps/embed/v1/place?key=${GOOGLE_MAPS_API_KEY}&q=${event.lat},${event.lng}&zoom=15`;
 
@@ -71,11 +91,24 @@ function DetailPage({ navigate, params, savedIds, toggleSave }) {
             )}
           </div>
           <h1 className="detail-title">{event.title}</h1>
+
+          {/* ─── BOOKING BANNER: booked / clashes with a booking ─── */}
+          {status === "booked" && (
+            <div className="detail-banner detail-banner-booked" role="status">
+              ✓ You're booked for this event. It's on your <span className="detail-banner-link" onClick={() => navigate("bookings")}>itinerary</span>.
+            </div>
+          )}
+          {status === "conflict" && (
+            <div className="detail-banner detail-banner-conflict" role="status">
+              <strong>⚠ Time clash.</strong> {describeConflict(conflict)}.{" "}
+              Use the <em>Time clash</em> button below to compare them and swap if you prefer this one.
+            </div>
+          )}
           {/* Venue, date, time, price */}
           <div className="detail-meta">
             <div className="meta-item"><span className="meta-icon">📍</span>{event.venue}</div>
-            <div className="meta-item"><span className="meta-icon">📅</span>{event.date}</div>
-            <div className="meta-item"><span className="meta-icon">🕐</span>{event.time}</div>
+            <div className="meta-item"><span className="meta-icon">📅</span>{formatDate(event)}</div>
+            <div className="meta-item"><span className="meta-icon">🕐</span>{formatTimeRange(event)} ({formatMinutes(event.duration || 120)})</div>
             <div className="meta-item"><span className="meta-icon">💰</span>{event.price === 0 ? "Free" : `${event.price} SAR`}</div>
           </div>
           <p className="detail-desc">{event.description}</p>
@@ -106,8 +139,16 @@ function DetailPage({ navigate, params, savedIds, toggleSave }) {
           <div className="detail-actions">
             <a href={`https://www.google.com/maps/dir/?api=1&destination=${event.lat},${event.lng}`}
               target="_blank" rel="noopener noreferrer" className="directions-btn">Get Directions →</a>
-            <a href={event.ticketUrl} target="_blank" rel="noopener noreferrer" className="ticket-btn">Book Tickets</a>
+            <BookButton event={event} navigate={navigate} size="lg" />
           </div>
+
+          {/* ─── ADMIN ONLY ─── */}
+          {user?.isAdmin && (
+            <div className="detail-admin">
+              <span>Admin tools</span>
+              <button className="admin-delete-btn" onClick={handleDelete}>Delete event</button>
+            </div>
+          )}
         </div>
       </div>
     </div>

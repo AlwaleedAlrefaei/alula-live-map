@@ -1,0 +1,51 @@
+/* AdminPage.css — Admin page: add-event form and events list. Form inputs reuse LoginPage.css.
+   Note: in Create React App all CSS is global, so these class names apply everywhere. */
+
+.admin-eyebrow {
+  display: inline-block; margin: 0 0 8px; padding: 3px 10px; border-radius: 10px;
+  font-family: "DM Sans", sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 1.5px;
+  text-transform: uppercase; color: #f0b35a; background: rgba(240, 179, 90, 0.12);
+  border: 1px solid rgba(240, 179, 90, 0.4);
+}
+.admin-layout {
+  max-width: 1200px; margin: 0 auto; padding: 0 24px 48px;
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 24px; align-items: start;
+}
+.admin-panel {
+  background: rgba(245, 240, 232, 0.04); border: 1px solid rgba(212, 165, 116, 0.15);
+  border-radius: 16px; padding: 28px;
+}
+.admin-panel-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.admin-panel-title { font-family: "Playfair Display", serif; font-size: 22px; color: #f5f0e8; margin: 0 0 20px; }
+.admin-panel-head .admin-panel-title { margin: 0; }
+.admin-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.admin-textarea { resize: vertical; font-family: "DM Sans", sans-serif; }
+select.auth-input { cursor: pointer; }
+select.auth-input option { background: #1a1a1a; }
+
+.admin-list { list-style: none; margin: 20px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.admin-item {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  padding: 12px 14px; border-radius: 10px; background: rgba(245, 240, 232, 0.03);
+  border: 1px solid rgba(212, 165, 116, 0.08); font-family: "DM Sans", sans-serif;
+}
+.admin-item-past { opacity: 0.5; }
+.admin-item-info { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.admin-item-title { color: #f5f0e8; font-size: 15px; cursor: pointer; }
+.admin-item-title:hover { color: #d4a574; text-decoration: underline; }
+.admin-item-meta { color: #888; font-size: 12px; }
+
+.admin-delete-btn {
+  flex-shrink: 0; background: none; border: 1px solid rgba(231, 76, 60, 0.45); color: #ff8a7a;
+  border-radius: 6px; padding: 6px 12px; font-size: 13px; cursor: pointer; font-family: "DM Sans", sans-serif;
+}
+.admin-delete-btn:hover { background: rgba(231, 76, 60, 0.12); }
+.admin-reset-btn {
+  background: none; border: 1px solid rgba(212, 165, 116, 0.3); color: #b8a08a;
+  border-radius: 6px; padding: 6px 12px; font-size: 12px; cursor: pointer; font-family: "DM Sans", sans-serif;
+}
+.admin-reset-btn:hover { color: #d4a574; border-color: #d4a574; }
+
+@media (max-width: 900px) {
+  .admin-layout { grid-template-columns: 1fr; }
+}

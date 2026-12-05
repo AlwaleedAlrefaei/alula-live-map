@@ -17,3 +17,20 @@
   font-family: "DM Sans", sans-serif; cursor: pointer;
 }
 .empty-msg { text-align: center; color: #888; font-size: 16px; font-family: "DM Sans", sans-serif; padding: 48px; }
+
+/* ─── BOOKING SUMMARY BAR (above the cards) ─── */
+.booking-summary {
+  max-width: 1152px; margin: 0 auto 24px; padding: 12px 16px; border-radius: 10px;
+  display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+  background: rgba(39, 174, 96, 0.08); border: 1px solid rgba(39, 174, 96, 0.3);
+  font-family: "DM Sans", sans-serif; font-size: 14px; color: #ccc;
+}
+.booking-summary strong { color: #f5f0e8; }
+.booking-summary-actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.booking-summary-toggle { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+.booking-summary-toggle input { accent-color: #d4a574; width: 16px; height: 16px; }
+.booking-summary-link {
+  background: none; border: none; color: #d4a574; cursor: pointer; font-size: 14px;
+  font-family: inherit; font-weight: 600; padding: 0;
+}
+@media (max-width: 1200px) { .booking-summary { margin-left: 24px; margin-right: 24px; } }

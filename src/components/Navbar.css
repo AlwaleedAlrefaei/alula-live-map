@@ -54,7 +54,7 @@
 .navbar-links {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 20px;
 }
 .nav-link {
   font-size: 14px;
@@ -66,6 +66,19 @@
   text-transform: uppercase;
 }
 .nav-link:hover, .nav-link.active { color: #d4a574; }
+/* Small gold count next to "Bookings" */
+.nav-count {
+  display: inline-block; min-width: 18px; margin-left: 6px; padding: 1px 5px;
+  border-radius: 9px; background: #d4a574; color: #0d0d0d; font-size: 11px;
+  font-weight: 700; text-align: center; letter-spacing: 0;
+}
+/* Admin-only link and the badge next to the greeting */
+.nav-link-admin { color: #f0b35a; }
+.nav-admin-badge {
+  margin-left: 8px; padding: 2px 8px; border-radius: 10px; font-size: 10px;
+  letter-spacing: 1px; text-transform: uppercase; font-weight: 700;
+  background: rgba(240, 179, 90, 0.15); color: #f0b35a; border: 1px solid rgba(240, 179, 90, 0.5);
+}
 .nav-user {
   font-size: 13px;
   color: #d4a574;

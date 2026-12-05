@@ -4,13 +4,14 @@
 // Reuses EventsPage.css for the layout.
 // ═══════════════════════════════════════════════════════════════
 import React from "react";
-import { EVENTS_DATA } from "../data";
+import { useEvents } from "../EventsContext";
 import EventCard from "../components/EventCard";
 import "./EventsPage.css";
 
 function PlacesPage({ navigate, savedIds, toggleSave }) {
+  const { events } = useEvents();
   // Keep only heritage, nature, food (restaurant) and shopping events
-  const places = EVENTS_DATA.filter((e) => ["heritage", "nature", "restaurant", "shopping"].includes(e.category));
+  const places = events.filter((e) => ["heritage", "nature", "restaurant", "shopping"].includes(e.category));
   return (
     <div className="page">
       <div className="feed-header">

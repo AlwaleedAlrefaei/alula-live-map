@@ -1,12 +1,17 @@
 // ═══════════════════════════════════════════════════════════════
 // App.js — THE APP SHELL ("the brain")
-// - Wraps everything in AuthProvider so every component knows who is logged in.
+// - Wraps everything in providers so every component can reach shared state:
+//   AuthProvider (who is logged in), EventsProvider (the event list the admin edits),
+//   ToastProvider (pop-up messages), BookingsProvider (the user's bookings).
 // - Maps each URL to a page with React Router, and keeps which events are saved.
 // - Always renders: Navbar  →  the current page  →  Footer.
 // ═══════════════════════════════════════════════════════════════
 import React, { useState, useCallback } from "react";
 import { Routes, Route, Navigate, useNavigate, useLocation, useParams } from "react-router-dom";
 import { AuthProvider, useAuth } from "./AuthContext";
+import { EventsProvider } from "./EventsContext";
+import { BookingsProvider } from "./BookingsContext";
+import { ToastProvider } from "./components/Toast";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import HomePage from "./pages/HomePage";
@@ -16,6 +21,8 @@ import DetailPage from "./pages/DetailPage";
 import LoginPage from "./pages/LoginPage";
 import SavedPage from "./pages/SavedPage";
 import ProfilePage from "./pages/ProfilePage";
+import BookingsPage from "./pages/BookingsPage";
+import AdminPage from "./pages/AdminPage";
 import "./App.css";
 
 // Page name → URL. Pages call navigate("detail", { id: 3 }) with a page name,
@@ -27,6 +34,8 @@ const PAGE_PATHS = {
   login: "/login",
   saved: "/saved",
   profile: "/profile",
+  bookings: "/bookings",
+  admin: "/admin",
 };
 
 // ─── PROTECTED ROUTE ───
@@ -35,6 +44,16 @@ const PAGE_PATHS = {
 function ProtectedRoute({ children }) {
   const { user } = useAuth();
   if (!user) return <Navigate to="/login" replace />;
+  return children;
+}
+
+// ─── ADMIN ROUTE ───
+// Like ProtectedRoute, but the user must also be an admin (see ADMIN_EMAILS in data.js).
+// Logged-out visitors go to /login; normal users go back to the home page.
+function AdminRoute({ children }) {
+  const { user } = useAuth();
+  if (!user) return <Navigate to="/login" replace />;
+  if (!user.isAdmin) return <Navigate to="/" replace />;
   return children;
 }
 
@@ -105,6 +124,8 @@ function AppContent() {
       <Route path="/login" element={<LoginPage navigate={navigate} />} />
       <Route path="/saved" element={<ProtectedRoute><SavedPage {...pageProps} /></ProtectedRoute>} />
       <Route path="/profile" element={<ProtectedRoute><ProfilePage /></ProtectedRoute>} />
+      <Route path="/bookings" element={<ProtectedRoute><BookingsPage navigate={navigate} /></ProtectedRoute>} />
+      <Route path="/admin" element={<AdminRoute><AdminPage navigate={navigate} /></AdminRoute>} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );
@@ -120,12 +141,19 @@ function AppContent() {
   );
 }
 
-// The top-level component. AuthProvider must wrap AppContent,
-// otherwise useAuth() inside it would return null and crash.
+// The top-level component. The providers must wrap AppContent,
+// otherwise useAuth(), useEvents()... inside it would return null and crash.
+// Order matters: BookingsProvider uses both the user and the events, so it goes inside them.
 function App() {
   return (
     <AuthProvider>
-      <AppContent />
+      <EventsProvider>
+        <ToastProvider>
+          <BookingsProvider>
+            <AppContent />
+          </BookingsProvider>
+        </ToastProvider>
+      </EventsProvider>
     </AuthProvider>
   );
 }

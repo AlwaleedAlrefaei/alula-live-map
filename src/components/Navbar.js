@@ -1,16 +1,20 @@
 // ═══════════════════════════════════════════════════════════════
 // Navbar.js — TOP NAVIGATION BAR (shown on every page)
-// Shows different links depending on whether the user is logged in.
+// Shows different links depending on whether the user is logged in,
+// plus an Admin link and badge for admin accounts.
 // On small screens (under 768px) the links collapse into a hamburger menu.
 // ═══════════════════════════════════════════════════════════════
 import React, { useState } from "react";
 import { useAuth } from "../AuthContext";
+import { useBookings } from "../BookingsContext";
 import "./Navbar.css";
 
 // Props: navigate() to change page, currentPage to highlight the active link
 function Navbar({ navigate, currentPage }) {
   // user is null when logged out
   const { user, logout } = useAuth();
+  // Number of bookings, shown as a small count next to the link
+  const { bookedEvents } = useBookings();
   // Is the mobile hamburger menu open?
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -49,12 +53,22 @@ function Navbar({ navigate, currentPage }) {
           <span className={`nav-link ${currentPage === "home" ? "active" : ""}`} onClick={() => navTo("home")}>Map</span>
           <span className={`nav-link ${currentPage === "events" ? "active" : ""}`} onClick={() => navTo("events")}>Events</span>
           <span className={`nav-link ${currentPage === "places" ? "active" : ""}`} onClick={() => navTo("places")}>Places</span>
-          {/* Logged in → Saved, greeting, Logout. Logged out → Sign In */}
+          {/* Logged in → Saved, Bookings, Profile, (Admin), greeting, Logout. Logged out → Sign In */}
           {user ? (
             <>
               <span className={`nav-link ${currentPage === "saved" ? "active" : ""}`} onClick={() => navTo("saved")}>Saved</span>
+              <span className={`nav-link ${currentPage === "bookings" ? "active" : ""}`} onClick={() => navTo("bookings")}>
+                Bookings{bookedEvents.length > 0 && <span className="nav-count">{bookedEvents.length}</span>}
+              </span>
               <span className={`nav-link ${currentPage === "profile" ? "active" : ""}`} onClick={() => navTo("profile")}>Profile</span>
-              <span className="nav-user">Hi, {user.name}</span>
+              {/* Only admins see the Admin link */}
+              {user.isAdmin && (
+                <span className={`nav-link nav-link-admin ${currentPage === "admin" ? "active" : ""}`} onClick={() => navTo("admin")}>Admin</span>
+              )}
+              <span className="nav-user">
+                Hi, {user.name}
+                {user.isAdmin && <span className="nav-admin-badge">Admin</span>}
+              </span>
               <button className="nav-btn" onClick={handleLogout}>Logout</button>
             </>
           ) : (

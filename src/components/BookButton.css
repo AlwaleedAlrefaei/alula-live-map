@@ -1,0 +1,50 @@
+/* BookButton.css — The Book button in each state, and the time-clash dialog.
+   Note: in Create React App all CSS is global, so these class names apply everywhere. */
+
+/* ─── BOOK BUTTON ─── */
+.book-btn {
+  border-radius: 8px; cursor: pointer; font-family: "DM Sans", sans-serif;
+  font-weight: 600; border: 1px solid transparent; transition: all 0.2s; white-space: nowrap;
+}
+.book-btn-sm { padding: 7px 14px; font-size: 13px; }
+.book-btn-lg { padding: 14px 24px; font-size: 15px; letter-spacing: 0.5px; }
+.book-btn-available { background: #d4a574; color: #0d0d0d; }
+.book-btn-available:hover { background: #e0b88c; }
+.book-btn-booked { background: rgba(39, 174, 96, 0.15); color: #5fd38d; border-color: rgba(39, 174, 96, 0.5); }
+.book-btn-booked:hover { background: rgba(231, 76, 60, 0.12); color: #ff8a7a; border-color: rgba(231, 76, 60, 0.5); }
+.book-btn-conflict { background: rgba(255, 255, 255, 0.06); color: #c9c9c9; border-color: rgba(255, 255, 255, 0.25); }
+.book-btn-conflict:hover { background: rgba(255, 255, 255, 0.12); color: #fff; }
+.book-btn-past { background: transparent; color: #666; border-color: #333; cursor: not-allowed; }
+.book-btn:focus-visible { outline: 2px solid #d4a574; outline-offset: 2px; }
+
+/* ─── CLASH DIALOG ─── */
+.conflict-card {
+  background: #1a1a1a; border-radius: 16px; max-width: 560px; width: 100%;
+  border: 1px solid rgba(212, 165, 116, 0.25); padding: 28px; font-family: "DM Sans", sans-serif;
+  color: #f5f0e8; max-height: 90vh; overflow-y: auto; cursor: default;
+}
+.conflict-eyebrow { color: #f0b35a; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; margin: 0; }
+.conflict-title { font-family: "Playfair Display", serif; font-size: 24px; margin: 8px 0; }
+.conflict-reason { color: #b8a08a; font-size: 14px; line-height: 1.5; margin: 0 0 20px; }
+
+.conflict-timeline { display: grid; gap: 8px; margin-bottom: 20px; }
+.conflict-row { display: grid; grid-template-columns: 64px 1fr; align-items: center; gap: 10px; }
+.conflict-row-label { font-size: 12px; color: #888; text-transform: uppercase; letter-spacing: 1px; }
+.conflict-track { position: relative; height: 14px; background: rgba(255, 255, 255, 0.05); border-radius: 7px; }
+.conflict-bar { position: absolute; top: 0; bottom: 0; border-radius: 7px; }
+.conflict-bar-booked { background: #27ae60; }
+.conflict-bar-new { background: repeating-linear-gradient(45deg, #d4a574 0 6px, #a8804f 6px 12px); }
+
+.conflict-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.conflict-option {
+  display: flex; flex-direction: column; gap: 4px; padding: 14px; border-radius: 10px;
+  background: rgba(39, 174, 96, 0.08); border: 1px solid rgba(39, 174, 96, 0.3); font-size: 13px; color: #bbb;
+}
+.conflict-option strong { color: #f5f0e8; font-size: 15px; }
+.conflict-option-new { background: rgba(212, 165, 116, 0.08); border-color: rgba(212, 165, 116, 0.3); }
+.conflict-tag { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #888; }
+.conflict-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 24px; flex-wrap: wrap; }
+
+@media (max-width: 520px) {
+  .conflict-compare { grid-template-columns: 1fr; }
+}

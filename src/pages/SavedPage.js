@@ -4,13 +4,14 @@
 // Shows the events whose ids are in savedIds (from App.js).
 // ═══════════════════════════════════════════════════════════════
 import React from "react";
-import { EVENTS_DATA } from "../data";
+import { useEvents } from "../EventsContext";
 import EventCard from "../components/EventCard";
 import "./SavedPage.css";
 
 function SavedPage({ navigate, savedIds, toggleSave }) {
+  const { events } = useEvents();
   // Keep only the events the user has hearted
-  const savedEvents = EVENTS_DATA.filter((e) => savedIds.has(e.id));
+  const savedEvents = events.filter((e) => savedIds.has(e.id));
 
   return (
     <div className="page">

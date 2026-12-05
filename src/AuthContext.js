@@ -3,6 +3,7 @@
 // Uses React Context so any component can call useAuth() to get:
 //   user, loading, login(), register(), logout(), updateName()
 // without passing them down as props through every level.
+// user.isAdmin is true for the emails listed in ADMIN_EMAILS (data.js).
 // ═══════════════════════════════════════════════════════════════
 import { createContext, useContext, useState, useEffect } from "react";
 import {
@@ -13,6 +14,10 @@ import {
   updateProfile,
 } from "firebase/auth";
 import { auth } from "./firebase";
+import { ADMIN_EMAILS } from "./data";
+
+// Is this email one of the admin accounts? (case does not matter)
+const isAdminEmail = (email) => ADMIN_EMAILS.includes((email || "").toLowerCase());
 
 // The Context object (starts empty; AuthProvider fills it)
 const AuthContext = createContext(null);
@@ -24,7 +29,7 @@ export function useAuth() {
 
 // Wraps the app (see App.js) and provides the login state to everything inside it
 export function AuthProvider({ children }) {
-  // user: null when logged out, or { uid, email, name } when logged in
+  // user: null when logged out, or { uid, email, name, isAdmin } when logged in
   const [user, setUser] = useState(null);
   // loading: true until Firebase tells us whether someone is logged in
   const [loading, setLoading] = useState(true);
@@ -43,6 +48,7 @@ export function AuthProvider({ children }) {
           uid: firebaseUser.uid,
           email: firebaseUser.email,
           name: firebaseUser.displayName || firebaseUser.email.split("@")[0],
+          isAdmin: isAdminEmail(firebaseUser.email),
         });
       } else {
         // Logged out
@@ -83,6 +89,7 @@ export function AuthProvider({ children }) {
         uid: result.user.uid,
         email: result.user.email,
         name: name,
+        isAdmin: isAdminEmail(result.user.email),
       });
       return { success: true };
     } catch (error) {

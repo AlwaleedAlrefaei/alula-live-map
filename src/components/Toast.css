@@ -1,0 +1,25 @@
+/* Toast.css — The pop-up message at the bottom of the screen (see Toast.js). */
+
+.toast-region {
+  position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%);
+  z-index: 300; width: max-content; max-width: calc(100vw - 32px);
+}
+.toast {
+  display: flex; align-items: center; gap: 14px;
+  background: #1f1a15; border: 1px solid rgba(212, 165, 116, 0.4);
+  color: #f5f0e8; padding: 12px 14px 12px 18px; border-radius: 10px;
+  font-family: "DM Sans", sans-serif; font-size: 14px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+  animation: toast-in 0.25s ease-out;
+}
+.toast-action {
+  background: none; border: none; color: #d4a574; font-weight: 700; cursor: pointer;
+  font-family: inherit; font-size: 14px; text-decoration: underline; padding: 0;
+}
+.toast-close {
+  background: none; border: none; color: #888; cursor: pointer; font-size: 14px; padding: 0 2px;
+}
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}

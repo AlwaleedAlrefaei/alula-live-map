@@ -36,3 +36,34 @@
 .event-card-venue { font-size: 13px; color: #b8a08a; font-family: "DM Sans", sans-serif; margin: 0 0 12px; }
 .event-card-meta { display: flex; justify-content: space-between; font-size: 13px; color: #888; font-family: "DM Sans", sans-serif; }
 .event-card-price { color: #d4a574; font-weight: 600; }
+
+/* ─── BOOKING STATES ─── */
+.event-card-actions { display: flex; justify-content: flex-end; margin-top: 14px; }
+
+/* Booked: green outline */
+.event-card-booked { border-color: rgba(39, 174, 96, 0.55); box-shadow: 0 0 0 1px rgba(39, 174, 96, 0.25); }
+
+/* Clashes with a booking: greyed out (photo in black & white, text faded).
+   It comes back a little on hover/focus so it can still be read and swapped. */
+.event-card-conflict { opacity: 0.5; filter: grayscale(1); transition: opacity 0.2s, filter 0.2s, transform 0.2s; }
+.event-card-conflict:hover, .event-card-conflict:focus-within { opacity: 0.85; filter: grayscale(0.6); }
+.event-card-conflict .event-card-title { color: #aaa; }
+
+/* Ended events are faded too */
+.event-card-past { opacity: 0.45; }
+
+/* Note under the meta line explaining the clash */
+.event-card-clash-note {
+  margin: 12px 0 0; padding: 8px 10px; border-radius: 6px;
+  background: rgba(255, 255, 255, 0.05); border-left: 3px solid #888;
+  font-size: 12px; line-height: 1.4; color: #bbb; font-family: "DM Sans", sans-serif;
+}
+
+/* Badge at the bottom-left of the photo */
+.event-card-badge {
+  position: absolute; left: 12px; bottom: 12px; padding: 4px 10px; border-radius: 6px;
+  font-size: 12px; font-weight: 700; font-family: "DM Sans", sans-serif; letter-spacing: 0.5px;
+}
+.event-card-badge-booked { background: #27ae60; color: #fff; }
+.event-card-badge-conflict { background: #555; color: #eee; }
+.event-card-badge-past { background: #333; color: #aaa; }
